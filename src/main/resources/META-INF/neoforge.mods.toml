@@ -4,9 +4,9 @@ license="MIT"
 
 [[mods]]
 modId="createwaymod"
-version="1.0.0"
+version="1.0.1"
 displayName="CreateWay Mod"
-authors="Peperehobbits01 Studio"
+authors="Peperehobbits Studio"
 description="A mod to help with content in the CreateWay Modpack."
 
 [[mixins]]

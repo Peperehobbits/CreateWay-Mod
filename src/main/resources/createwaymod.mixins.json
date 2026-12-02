@@ -1,15 +1,19 @@
 {
   "required": true,
   "priority": 1100,
-  "plugin": "com.peperehobbits01.createwaymod.mixins.CreateWayMixinPlugin",
-  "package": "com.peperehobbits01.createwaymod.mixins",
+  "plugin": "com.peperehobbits.createwaymod.mixins.CreateWayMixinPlugin",
+  "package": "com.peperehobbits.createwaymod.mixins",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DefaultGameRulesMixin",
     "EnrichingCampfireBlockMixin",
     "EndRemasteredEyeMixin",
     "EnderEyeItemMixin",
-    "MoreBabiesOceanMonumentPieceMixin"
+    "MoreBabiesOceanMonumentPieceMixin",
+    "StellarisMercuryOreGenerationMixin",
+    "StellarisMercuryOrePatchSizeMixin",
+    "StellarisHeldRadiationMixin",
+    "StellarisNearbyRadiationMixin"
   ],
   "injectors": {
     "defaultRequire": 1
