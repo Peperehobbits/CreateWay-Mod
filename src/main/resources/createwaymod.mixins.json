@@ -13,7 +13,8 @@
     "StellarisMercuryOreGenerationMixin",
     "StellarisMercuryOrePatchSizeMixin",
     "StellarisHeldRadiationMixin",
-    "StellarisNearbyRadiationMixin"
+    "StellarisNearbyRadiationMixin",
+    "CreateNuclearOverworldVeinMixin"
   ],
   "injectors": {
     "defaultRequire": 1

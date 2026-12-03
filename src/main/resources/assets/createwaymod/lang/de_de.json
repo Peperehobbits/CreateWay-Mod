@@ -34,5 +34,7 @@
   "title.createwaymod.vote.set_hour": "Termin: %s. Lege die Uhrzeit mit /setendhour HH:mm fest.",
   "title.createwaymod.end.opening": "Das Ende wird bald geöffnet",
   "title.createwaymod.end.opening_now": "Das Ende ist jetzt geöffnet",
-  "title.createwaymod.end.opening_details": "%s um %s"
+  "title.createwaymod.end.opening_details": "%s um %s",
+  "goal.createwaymod.distinct_food_count": "Iss %s verschiedene Lebensmittel",
+  "goal.createwaymod.distinct_food": "Verschiedene Lebensmittel"
 }

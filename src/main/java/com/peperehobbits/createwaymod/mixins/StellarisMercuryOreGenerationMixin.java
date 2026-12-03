@@ -27,7 +27,7 @@ public abstract class StellarisMercuryOreGenerationMixin {
     private static final ResourceLocation createway$MERCURY_URANIUM_CONFIGURED_FEATURE =
         ResourceLocation.fromNamespaceAndPath("stellaris", "mercury_uranium_ore_key");
     @Unique
-    private static final int createway$MERCURY_URANIUM_PATCH_COUNT = 32;
+    private static final int createway$MERCURY_URANIUM_PATCH_COUNT = 42;
 
     @Shadow @Final @Mutable
     private Holder<ConfiguredFeature<?, ?>> feature;

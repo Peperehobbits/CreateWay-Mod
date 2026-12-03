@@ -34,5 +34,7 @@
   "title.createwaymod.vote.set_hour": "日期：%s。请使用 /setendhour HH:mm 设置开启时间。",
   "title.createwaymod.end.opening": "末地即将开放",
   "title.createwaymod.end.opening_now": "末地现已开放",
-  "title.createwaymod.end.opening_details": "%s %s"
+  "title.createwaymod.end.opening_details": "%s %s",
+  "goal.createwaymod.distinct_food_count": "食用 %s 种不同的食物",
+  "goal.createwaymod.distinct_food": "不同的食物"
 }

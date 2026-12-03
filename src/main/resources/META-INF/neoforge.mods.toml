@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="createwaymod"
-version="1.0.1"
+version="1.1.0"
 displayName="CreateWay Mod"
 authors="Peperehobbits Studio"
 description="A mod to help with content in the CreateWay Modpack."
@@ -18,3 +18,10 @@ type="required"
 versionRange="[21.1.265,)"
 order="first"
 side="both"
+
+[[dependencies.createwaymod]]
+modId="justquests"
+type="optional"
+versionRange="[0.4.6,)"
+ordering="AFTER"
+side="BOTH"

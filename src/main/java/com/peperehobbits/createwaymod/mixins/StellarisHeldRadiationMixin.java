@@ -6,11 +6,15 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(targets = "com.st0x0ef.stellaris.common.events.Events")
 public abstract class StellarisHeldRadiationMixin {
+    @Unique
+    private static final int CREATEWAY_RADIATION_DURATION_TICKS = 100;
+
     @Redirect(
         method = "lambda$registerEvents$2",
         at = @At(
@@ -27,7 +31,7 @@ public abstract class StellarisHeldRadiationMixin {
             if (radiation != null) {
                 stellarisEffect = new MobEffectInstance(
                     radiation,
-                    stellarisEffect.getDuration(),
+                    CREATEWAY_RADIATION_DURATION_TICKS,
                     stellarisEffect.getAmplifier(),
                     stellarisEffect.isAmbient(),
                     stellarisEffect.isVisible(),
