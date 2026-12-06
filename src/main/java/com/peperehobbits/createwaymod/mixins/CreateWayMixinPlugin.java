@@ -28,6 +28,12 @@ public class CreateWayMixinPlugin implements IMixinConfigPlugin {
         "com.peperehobbits.createwaymod.mixins.StellarisHeldRadiationMixin";
     private static final String STELLARIS_NEARBY_RADIATION_MIXIN =
         "com.peperehobbits.createwaymod.mixins.StellarisNearbyRadiationMixin";
+    private static final String STELLARIS_JET_SUIT_RADIATION_MIXIN =
+        "com.peperehobbits.createwaymod.mixins.StellarisJetSuitRadiationMixin";
+    private static final String SPICE_OF_LIFE_MILESTONE_MESSAGE_MIXIN =
+        "com.peperehobbits.createwaymod.mixins.SpiceOfLifeMilestoneMessageMixin";
+    private static final String JUSTQUESTS_COUNT_EARLIER_MIXIN =
+        "com.peperehobbits.createwaymod.mixins.JustQuestsCountEarlierMixin";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -51,6 +57,16 @@ public class CreateWayMixinPlugin implements IMixinConfigPlugin {
             || mixinClassName.equals(STELLARIS_HELD_RADIATION_MIXIN)
             || mixinClassName.equals(STELLARIS_NEARBY_RADIATION_MIXIN)) {
             return FMLLoader.getLoadingModList().getModFileById("stellaris") != null;
+        }
+        if (mixinClassName.equals(STELLARIS_JET_SUIT_RADIATION_MIXIN)) {
+            return FMLLoader.getLoadingModList().getModFileById("stellaris") != null
+                && FMLLoader.getLoadingModList().getModFileById("createnuclear") != null;
+        }
+        if (mixinClassName.equals(SPICE_OF_LIFE_MILESTONE_MESSAGE_MIXIN)) {
+            return FMLLoader.getLoadingModList().getModFileById("solcarrot") != null;
+        }
+        if (mixinClassName.equals(JUSTQUESTS_COUNT_EARLIER_MIXIN)) {
+            return FMLLoader.getLoadingModList().getModFileById("justquests") != null;
         }
         return true;
     }

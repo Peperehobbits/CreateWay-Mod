@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(targets = "com.st0x0ef.stellaris.common.blocks.entities.RadioactiveBlockEntity")
 public abstract class StellarisNearbyRadiationMixin {
     @Unique
-    private static final int CREATEWAY_RADIATION_DURATION_TICKS = 100;
+    private static final int CREATEWAY_RADIATION_DURATION_TICKS = 200;
 
     @Redirect(
         method = "tick",

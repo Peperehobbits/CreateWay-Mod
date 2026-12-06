@@ -1,0 +1,75 @@
+name: Publish to Modrinth
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out merged pull request
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release
+        run: ./gradlew --no-daemon build
+
+      - name: Publish release to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+          MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
+          RELEASE_TITLE: ${{ github.event.pull_request.title }}
+          RELEASE_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          VERSION="$(sed -n "s/^version = '\(.*\)'$/\1/p" build.gradle | head -n 1)"
+          JAR="build/libs/createwaymod-${VERSION}.jar"
+          test -n "$VERSION"
+          test -f "$JAR"
+          test -n "$MODRINTH_TOKEN"
+          test -n "$MODRINTH_PROJECT_ID"
+
+          CHANGELOG="$(printf '%s\n\n%s' "$RELEASE_TITLE" "$RELEASE_BODY")"
+          jq -n \
+            --arg project_id "$MODRINTH_PROJECT_ID" \
+            --arg name "CreateWay Mod $VERSION" \
+            --arg version_number "$VERSION" \
+            --arg changelog "$CHANGELOG" \
+            '{
+              project_id: $project_id,
+              name: $name,
+              version_number: $version_number,
+              changelog: $changelog,
+              version_type: "release",
+              loaders: ["neoforge"],
+              game_versions: ["1.21.1"],
+              dependencies: [],
+              featured: false,
+              requested_status: "listed",
+              file_parts: ["jar"],
+              primary_file: "jar"
+            }' > "$RUNNER_TEMP/modrinth-version.json"
+
+          curl --fail-with-body --silent --show-error \
+            --request POST "https://api.modrinth.com/v2/version" \
+            --header "Authorization: $MODRINTH_TOKEN" \
+            --form "data=@$RUNNER_TEMP/modrinth-version.json;type=application/json" \
+            --form "jar=@$JAR"

@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="createwaymod"
-version="1.1.0"
+version="1.1.1"
 displayName="CreateWay Mod"
 authors="Peperehobbits Studio"
 description="A mod to help with content in the CreateWay Modpack."

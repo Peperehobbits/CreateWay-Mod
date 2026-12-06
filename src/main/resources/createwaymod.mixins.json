@@ -14,7 +14,10 @@
     "StellarisMercuryOrePatchSizeMixin",
     "StellarisHeldRadiationMixin",
     "StellarisNearbyRadiationMixin",
-    "CreateNuclearOverworldVeinMixin"
+    "StellarisJetSuitRadiationMixin",
+    "CreateNuclearOverworldVeinMixin",
+    "JustQuestsCountEarlierMixin",
+    "SpiceOfLifeMilestoneMessageMixin"
   ],
   "injectors": {
     "defaultRequire": 1
