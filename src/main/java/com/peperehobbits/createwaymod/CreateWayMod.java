@@ -2,6 +2,7 @@ package com.peperehobbits.createwaymod;
 
 import com.peperehobbits.createwaymod.commands.VoteCommands;
 import com.peperehobbits.createwaymod.compat.JustQuestsCompat;
+import com.peperehobbits.createwaymod.compat.StellarisRadiationCompat;
 import com.peperehobbits.createwaymod.config.CreateWayConfig;
 import com.peperehobbits.createwaymod.network.CastVotePayload;
 import com.peperehobbits.createwaymod.network.RequestVoteScreenPayload;
@@ -31,6 +32,9 @@ public class CreateWayMod {
         CreateWayFeatures.FEATURES.register(modEventBus);
         if (ModList.get().isLoaded("justquests")) {
             JustQuestsCompat.register();
+        }
+        if (ModList.get().isLoaded("stellaris") && ModList.get().isLoaded("createnuclear")) {
+            NeoForge.EVENT_BUS.addListener(StellarisRadiationCompat::onPlayerTick);
         }
         modContainer.registerConfig(net.neoforged.fml.config.ModConfig.Type.SERVER, CreateWayConfig.SERVER_SPEC);
         modEventBus.addListener(this::registerPayloadHandlers);

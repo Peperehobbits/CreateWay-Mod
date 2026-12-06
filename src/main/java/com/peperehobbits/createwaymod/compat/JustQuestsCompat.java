@@ -73,4 +73,39 @@ public final class JustQuestsCompat {
             store.markDirty();
         }
     }
+
+    public static boolean shouldShowEarlierFoodProgress(
+        PlayerQuestData data,
+        ResourceLocation questId,
+        Quest quest
+    ) {
+        return quest.countEarlier()
+            && !quest.team()
+            && (data == null || (!data.isActive(questId)
+                && !data.isClaimable(questId)
+                && !data.isCompleted(questId)))
+            && quest.objectives().stream().anyMatch(DistinctFoodObjective.class::isInstance);
+    }
+
+    public static void addEarlierFoodCounts(ServerPlayer player, Quest quest, int[] earlierCounts) {
+        if (!quest.countEarlier() || quest.team()) {
+            return;
+        }
+
+        for (int index = 0; index < quest.objectives().size(); index++) {
+            if (!(quest.objectives().get(index) instanceof DistinctFoodObjective objective)) {
+                continue;
+            }
+
+            int count = 0;
+            for (var item : BuiltInRegistries.ITEM) {
+                ItemStack stack = new ItemStack(item);
+                if (stack.get(DataComponents.FOOD) != null
+                    && player.getStats().getValue(Stats.ITEM_USED, item) > 0) {
+                    count++;
+                }
+            }
+            earlierCounts[index] = Math.min(count, objective.requiredCount());
+        }
+    }
 }

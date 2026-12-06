@@ -34,6 +34,8 @@ public class CreateWayMixinPlugin implements IMixinConfigPlugin {
         "com.peperehobbits.createwaymod.mixins.SpiceOfLifeMilestoneMessageMixin";
     private static final String JUSTQUESTS_COUNT_EARLIER_MIXIN =
         "com.peperehobbits.createwaymod.mixins.JustQuestsCountEarlierMixin";
+    private static final String CREATE_NUCLEAR_RADIATION_REMOVAL_MIXIN =
+        "com.peperehobbits.createwaymod.mixins.CreateNuclearRadiationRemovalMixin";
 
     @Override
     public void onLoad(String mixinPackage) {
@@ -59,6 +61,10 @@ public class CreateWayMixinPlugin implements IMixinConfigPlugin {
             return FMLLoader.getLoadingModList().getModFileById("stellaris") != null;
         }
         if (mixinClassName.equals(STELLARIS_JET_SUIT_RADIATION_MIXIN)) {
+            return FMLLoader.getLoadingModList().getModFileById("stellaris") != null
+                && FMLLoader.getLoadingModList().getModFileById("createnuclear") != null;
+        }
+        if (mixinClassName.equals(CREATE_NUCLEAR_RADIATION_REMOVAL_MIXIN)) {
             return FMLLoader.getLoadingModList().getModFileById("stellaris") != null
                 && FMLLoader.getLoadingModList().getModFileById("createnuclear") != null;
         }

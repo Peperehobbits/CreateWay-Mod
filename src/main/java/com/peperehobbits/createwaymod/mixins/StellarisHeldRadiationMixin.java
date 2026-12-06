@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(targets = "com.st0x0ef.stellaris.common.events.Events")
 public abstract class StellarisHeldRadiationMixin {
     @Unique
-    private static final int CREATEWAY_RADIATION_DURATION_TICKS = 200;
+    private static final int CREATEWAY_RADIATION_DURATION_TICKS = 100;
 
     @Redirect(
         method = "lambda$registerEvents$2",

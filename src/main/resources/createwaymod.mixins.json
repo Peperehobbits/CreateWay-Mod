@@ -16,6 +16,7 @@
     "StellarisNearbyRadiationMixin",
     "StellarisJetSuitRadiationMixin",
     "CreateNuclearOverworldVeinMixin",
+    "CreateNuclearRadiationRemovalMixin",
     "JustQuestsCountEarlierMixin",
     "SpiceOfLifeMilestoneMessageMixin"
   ],
